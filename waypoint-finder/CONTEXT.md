@@ -50,7 +50,7 @@ Build the most accurate, source-code-verified visual pathing repository ever pub
 
 ---
 
-## 5. Complete 3,000-Seed Empirical Matrix (All 13 Objectives — Act 1 → Act 5 Order)
+## 5. Complete 3,000–5,000-Seed Empirical Matrix (All 13 Objectives — Act 1 → Act 5 Order)
 - **Difficulty Scaling:** Among all 13 target objectives, **only Durance of Hate Level 2 (`mephisto`) scales room count by difficulty**: **Normal = 12 rooms**, **Nightmare = 48 rooms**, **Hell = 48 rooms**. All other 12 objectives share identical room counts/generators across Normal, Nightmare, and Hell.
 - **Act 1 — Blood Raven (`Cold Plains 3` → `Burial Grounds 17`):** WP clamped on Blood Moor exit; road hub forks to Stony Field (edge center) and Burial Grounds (corner-side, never same edge as Stony Field).
 - **Act 1 — The Smith (`Barracks 28`, Type `7`, `FUN_00673120`):** `10` rooms, 3 Outer Cloister files (`0=NW`, `1=NE`, `2=SE`). `seed & 1` swaps Smith & Jail 50/50 between `turn` (Straight) & `turn+1` (Left): `51%` Fwd/Fwd-Left, `24%` Left Wing, `25%` Fwd-Right detour.
@@ -59,9 +59,9 @@ Build the most accurate, source-code-verified visual pathing repository ever pub
 - **Act 2 — Tal Rasha (`Canyon 46` + `Boss Tomb 66–72`, Type `17`, `FUN_00672be0`):** Static Canyon arc (`kCanyonRows`: Circle → Crescent → Square → Star → Chevron → Triangle → Cross). Boss Tomb (`×3` = 36 rooms) derives `turn` directly from 3-arm entrance (`0x1bc..0x1bf`) → **+90° LEFT (CW)**: `65%` Green, `16%` Blue (`81%` Left), `9%` Orange Wrap, `7%` Yellow Straight/Right, `2.9%` Red Interior.
 - **Act 3 — Gidbinn (`Flayer Jungle 78`, `64×192`, `lay_jungle()`):** 2×6 river spine; 3 off-river branch clearings behind 2-pole tree-line gaps (`kFiles[6]`); top row (`0x23e`) always Lower Kurast.
 - **Act 3 — Lam Esen's Tome (`Kurast Bazaar 80` → `Ruined Temple 94`):** Sewers fixed at top corners; **Ruined Temple (`0x276 file 0`) ALWAYS faces SW ↙**, Disused Fane (`file 1`) ALWAYS faces SE ↘. Temple `94` is a static 3-wing preset.
-- **Act 3 — Mephisto (`Durance 2`, Lvl `101`, Type `22`, `FUN_00672f60`):** `12/48/48` rooms. Places `Lvl 1` (`turn`), `WP` (`turn+1`), `Lvl 3` (`turn+2`) → **+90° LEFT (CW)**.
+- **Act 3 — Mephisto (`Durance 2`, Lvl `101`, Type `22`, `FUN_00672f60`):** `12/48/48` rooms (`12×12` tiles each, `~9.5×9.5` room footprint in NM/Hell). Places `Lvl 1` (`turn`), `WP` (`turn+1`), `Lvl 3` (`turn+2`) → **+90° LEFT (CW)**.
   - Normal (12 rooms): Left Open (`56%`) → `73%` Green, `24%` Blue (`97%` Left). Left Void (`44%`) → `34%` Blue, `32%` Yellow, `23%` Green, `12%` Orange, `0.3%` Red.
-  - NM/Hell (48 rooms): Left Open (`63%`) → `42%` Green, `46%` Blue (`88%` Left). Left Void (`37%`) → `40%` Blue, `26%` Yellow, `17%` Orange, `14%` Green, `2.9%` Red. Lvl 1 Wrong Door sits on Right `80%` of the time.
+  - NM/Hell (48 rooms, 5,000-seed exact): **#1 hottest single tile = exact `(F=+1, L=+1)` Tight L-Hook (`5.8%` when open, `11.3%` in `2×2` hook cluster)**. Left Open (`63.2%`) → `42.4%` Green, `45.5%` Blue (`88%` Left). Left Void (`36.8%`) → `40.1%` Blue, `25.5%` Yellow Straight, `17.1%` Orange Wrap, `14.3%` Green, `2.9%` Red Interior. Lvl 1 Wrong Door sits on Right `80%` of the time.
 - **Act 4 — Hellforge (`River of Flame 107`, Type `28`, `FUN_00673320`):** `6` rooms, no ring. Stairs (`852`) at lowest SW, Bridge/WP (`855/856`) at topmost NE, Forge rolls 1 bit between `853` (`ForgeW`, SE flank `47%`) and `854` (`ForgeE`, NW flank `46%`), plus `7%` center spine.
 - **Act 5 — Barb Soldiers (`Frigid Highlands 111`, `lay_barricade()`):** 1-bit strip (`64×160` Tall NE or `160×64` Wide NW); `highlands_doors()` turns 3 siege-wall cells into prisoner pens across 3–4 transverse walls.
 - **Act 5 — Anya (`Crystalline Passage`, Lvl `113`, Type `33`, `FUN_00673530`):** `10` rooms. Entrance (`turn`), Glacial Trail (`turn+1`), **Frozen River (`turn+2`)**, WP (`turn+3`) → **−90° RIGHT (CCW)**. Right Open (`72%`) → `85%` Green, `14%` Blue (`98%` Right). Right Void (`28%`) → `34%` Green, `31%` Blue, `20%` Yellow, `15%` Orange. Frozen River (`114`) = 2 static presets (`0x40e`/`0x40f`).
@@ -84,3 +84,6 @@ Build the most accurate, source-code-verified visual pathing repository ever pub
 5. **Map 1 (`SW` WP far right, Left/SE Void → Lvl 3 bottom-left, Lvl 1 wrong door right/NW):** Left-Void → **`3RD Yellow` Straight SW**; Lvl 1 confirmed on Right (`/` NW wall).
 6. **Map 2 (`NE` WP upper-left, Left/NW Void → Lvl 3 bottom-left):** Left-Void → **`4TH Orange` Right SE → Back SW Wrap**; Lvl 3 confirmed on `/` NW wall.
 7. **V3 Visual Audit Fix:** Caught and fixed mismatched WP exit orientations on `wp-ne-edge-cases.jpg` (was exiting SE, fixed to NE) and `wp-se-edge-cases.jpg` (was exiting SW, fixed to SE), plus cleaned stray green loop and interior pink ticks on `wp-nw-primary.jpg`.
+
+8. **NW WP → Tight L-Hook (`1 NW → 1 SW`, Flush Against WP Wall):** Confirmed by 5,000-seed `maze.cpp` sweep as the **#1 hottest single tile** on the entire 48-room Hell grid (`5.8%` when Left is open; `11.3%` in the `2×2` corner cluster).
+9. **V5 True 1:1 Scale Upgrade:** Replaced all 8 stylized AI-art Hell/Nightmare Mephisto maps with deterministic **True 1:1 Scale (`48` `12×12` rooms) + 5,000-Seed Spatial Heatmap + Auto-Centered 1:1 Closeup Inset** maps (`100%` mathematically locked to `maze.cpp`).

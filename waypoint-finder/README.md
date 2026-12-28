@@ -14,7 +14,7 @@ Every area guide is formatted for **horizontal 4K / widescreen scanning**:
 
 | [Normal](./normal/README.md) | [Nightmare](./nightmare/README.md) | [Hell](./hell/README.md) |
 | :--- | :--- | :--- |
-| Fastest learning layouts; **Durance 2 is 12 rooms** (`97%` Left when open). All other areas share identical DRLG geometry. | **Durance 2 jumps 4× to 48 rooms** (same layout scale as Hell). Watch immunities and tighter corridors. | **Primary Speedrun & Farming Target.** 48-room Durance 2 with full Left-Open vs. Left-Void V3 visual guides. |
+| Fastest learning layouts; **Durance 2 is 12 rooms** (`97%` Left when open). All other areas share identical DRLG geometry. | **Durance 2 jumps 4× to 48 rooms** (same layout scale as Hell). Watch immunities and tighter corridors. | **Primary Speedrun & Farming Target.** 48-room Durance 2 with **True 1:1 Scale + 5,000-Seed Heatmap + Tight L-Hook Inset** V5 visual guides. |
 
 ---
 

@@ -1,8 +1,11 @@
-# Nightmare — Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms)
+# Nightmare — Durance of Hate Level 2 → Level 3 (Mephisto — True 1:1 Scale · 48 Rooms)
 
-Source-code-verified & live-tested V3 tactical guide (`maze.cpp`, Level `101`, **48 rooms** in Nightmare).
+Source-code-verified & live-tested **True 1:1 Scale** tactical guide built directly from real 48-room `d2decomped` (`maze.cpp`, Level `101`, `12×12` rooms, `~9.5×9.5` room footprint) with a **5,000-seed spatial probability heatmap** shaded into every room and a **1:1 in-game closeup inset**.
 
-> **2-Second Rule:** Step out of the WP and check **1 tile to your character's Left**. **Left Open (~63%):** Run **Primary** (Green → Blue = **88%**). **Left Solid Void (~37%):** Skip Green — run **Edge Cases** (Blue 41% → Yellow Straight 25% → Orange Wrap 16% → Red 2%). **Wrong Door Filter:** WP Up (`NE`/`NW`) → Lvl 3 is `/` NW wall (skip `\` NE); WP Down (`SW`/`SE`) → Lvl 3 is `\` NE wall (skip `/` NW).
+> **2-Second Frame-1 Rule:** Step 1 room out of the WP and check **1 tile to your character's Left**:
+> - **LEFT IS OPEN (~63%):** Check the **Tight L-Hook (`1 Fwd → 1 Left`)** immediately — it is the **#1 hottest single tile on the entire 48-room map (`5.8%` when open; `11.3%` in the `2×2` hook cluster)**! Continue **🟢 1ST Green** (Left perimeter: `42%`) → **🔵 2ND Blue** (Fwd → Left cut: `46%`) = **`88%` total**.
+> - **LEFT IS SOLID VOID (~37%):** Skip Green completely — run **🔵 2ND Blue** (`40%`) → **🟡 3RD Yellow Straight** (`26%`) → **🟠 4TH Orange Right-Wrap** (`17%`) → **🔴 5TH Red Interior** (`3%`).
+> - **Instant Wrong-Door Filter (Level 1):** WP exits **Up (`NE`/`NW`)** → Lvl 3 is **`/` NW wall** (skip `\` NE doors). WP exits **Down (`SW`/`SE`)** → Lvl 3 is **`\` NE wall** (skip `/` NW doors).
 
 ---
 
@@ -25,89 +28,88 @@ Source-code-verified & live-tested V3 tactical guide (`maze.cpp`, Level `101`, *
 
 ---
 
-## Master Triage Table (3,000-Seed `maze.cpp` Empirical Breakdown)
+## Master Triage Table (5,000-Seed `maze.cpp` Empirical Breakdown)
 
-| Start Exit | Primary (Left Open: ~63%) | Edge Cases (Left Void: ~37%) | Lvl 3 Door | Wrong Door (Lvl 1) |
+| Start Exit | Primary (Left Open: ~63%) | Edge Cases (Left Void: ~37%) | Lvl 3 Door | Wrong Door (Lvl 1: 80% Right) |
 | :--- | :--- | :--- | :--- | :--- |
-| **WP Exits SW** ↙ | 🟢 **1ST:** Left **SE** (44%) · 🔵 **2ND:** Fwd **SW** → **SE** (45%) | 🔵 **2ND:** Fwd **SW** → **SE** (41%) · 🟡 **3RD:** Straight **SW** (25%) · 🟠 **4TH:** Right **NW** → Wrap (16%) · 🔴 **5TH:** Interior (2%) | **`\ NE Wall`** | `/ NW Wall` |
-| **WP Exits NW** ↖ | 🟢 **1ST:** Left **SW** (44%) · 🔵 **2ND:** Fwd **NW** → **SW** (45%) | 🔵 **2ND:** Fwd **NW** → **SW** (41%) · 🟡 **3RD:** Straight **NW** (25%) · 🟠 **4TH:** Right **NE** → Wrap (16%) · 🔴 **5TH:** Interior (2%) | **`/ NW Wall`** | `\ NE Wall` |
-| **WP Exits NE** ↗ | 🟢 **1ST:** Left **NW** (44%) · 🔵 **2ND:** Fwd **NE** → **NW** (45%) | 🔵 **2ND:** Fwd **NE** → **NW** (41%) · 🟡 **3RD:** Straight **NE** (25%) · 🟠 **4TH:** Right **SE** → Back **SW** Wrap (16%) · 🔴 **5TH:** Interior (2%) | **`/ NW Wall`** | `\ NE Wall` |
-| **WP Exits SE** ↘ | 🟢 **1ST:** Left **NE** (44%) · 🔵 **2ND:** Fwd **SE** → **NE** (45%) | 🔵 **2ND:** Fwd **SE** → **NE** (41%) · 🟡 **3RD:** Straight **SE** (25%) · 🟠 **4TH:** Right **SW** → Wrap (16%) · 🔴 **5TH:** Interior (2%) | **`\ NE Wall`** | `/ NW Wall` |
+| **WP Exits SW** ↙ | 🟢 **1ST:** Tight Hook **1 SW → 1 SE** (`5.8%`) + Left **SE** perimeter (`42%`) · 🔵 **2ND:** Fwd **SW** → **SE** (`46%`) | 🔵 **2ND:** Fwd **SW** → **SE** (`40%`) · 🟡 **3RD:** Straight **SW** (`26%`) · 🟠 **4TH:** Right **NW** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`) | **`\ NE Wall`** | `/ NW Wall` |
+| **WP Exits NW** ↖ | 🟢 **1ST:** Tight Hook **1 NW → 1 SW** (`5.8%`) + Left **SW** perimeter (`42%`) · 🔵 **2ND:** Fwd **NW** → **SW** (`46%`) | 🔵 **2ND:** Fwd **NW** → **SW** (`40%`) · 🟡 **3RD:** Straight **NW** (`26%`) · 🟠 **4TH:** Right **NE** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`) | **`/ NW Wall`** | `\ NE Wall` |
+| **WP Exits NE** ↗ | 🟢 **1ST:** Tight Hook **1 NE → 1 NW** (`5.8%`) + Left **NW** perimeter (`42%`) · 🔵 **2ND:** Fwd **NE** → **NW** (`46%`) | 🔵 **2ND:** Fwd **NE** → **NW** (`40%`) · 🟡 **3RD:** Straight **NE** (`26%`) · 🟠 **4TH:** Right **SE** → Back **SW** Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`) | **`/ NW Wall`** | `\ NE Wall` |
+| **WP Exits SE** ↘ | 🟢 **1ST:** Tight Hook **1 SE → 1 NE** (`5.8%`) + Left **NE** perimeter (`42%`) · 🔵 **2ND:** Fwd **SE** → **NE** (`46%`) | 🔵 **2ND:** Fwd **SE** → **NE** (`40%`) · 🟡 **3RD:** Straight **SE** (`26%`) · 🟠 **4TH:** Right **SW** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`) | **`\ NE Wall`** | `/ NW Wall` |
 
 ---
 
-## Side-by-Side Tactical Pairings (Primary | Edge Cases)
+## Side-by-Side True 1:1 Scale Pairings (Primary | Edge Cases)
 
 *Click any map to open full resolution in a new tab.*
 
 ### <a id="wp-exits-sw"></a>1. WP Exits SW ↙ — Lvl 3: `\ NE Wall` | Wrong Door (Lvl 1): `/ NW Wall`
 <table>
   <tr>
-    <th width="50%">PRIMARY — Left Open (~63%)</th>
-    <th width="50%">EDGE CASES — Left Void (~37%)</th>
+    <th width="50%">PRIMARY — True 1:1 Scale · Left Open (~63%)</th>
+    <th width="50%">EDGE CASES — True 1:1 Scale · Left Void (~37%)</th>
   </tr>
   <tr>
-    <td><a href="../../hell/mephisto/images/wp-sw-primary.jpg"><img src="../../hell/mephisto/images/wp-sw-primary.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits SW Primary"/></a></td>
-    <td><a href="../../hell/mephisto/images/wp-sw-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-sw-edge-cases.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits SW Edge Cases"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-sw-primary.jpg"><img src="../../hell/mephisto/images/wp-sw-primary.jpg" width="100%" alt="Nightmare Durance 2 WP Exits SW Primary"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-sw-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-sw-edge-cases.jpg" width="100%" alt="Nightmare Durance 2 WP Exits SW Edge Cases"/></a></td>
   </tr>
   <tr>
-    <td>🟢 **1ST:** Left **SE** (44%) · 🔵 **2ND:** Fwd **SW** → **SE** (45%)</td>
-    <td>🔵 **2ND:** Fwd **SW** → **SE** (41%) · 🟡 **3RD:** Straight **SW** (25%) · 🟠 **4TH:** Right **NW** → Wrap (16%) · 🔴 **5TH:** Interior (2%)</td>
+    <td>🟢 **1ST:** Tight Hook **1 SW → 1 SE** (`5.8%`) + Left **SE** perimeter (`42%`) · 🔵 **2ND:** Fwd **SW** → **SE** (`46%`)</td>
+    <td>🔵 **2ND:** Fwd **SW** → **SE** (`40%`) · 🟡 **3RD:** Straight **SW** (`26%`) · 🟠 **4TH:** Right **NW** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`)</td>
   </tr>
 </table>
 ### <a id="wp-exits-nw"></a>2. WP Exits NW ↖ — Lvl 3: `/ NW Wall` | Wrong Door (Lvl 1): `\ NE Wall`
 <table>
   <tr>
-    <th width="50%">PRIMARY — Left Open (~63%)</th>
-    <th width="50%">EDGE CASES — Left Void (~37%)</th>
+    <th width="50%">PRIMARY — True 1:1 Scale · Left Open (~63%)</th>
+    <th width="50%">EDGE CASES — True 1:1 Scale · Left Void (~37%)</th>
   </tr>
   <tr>
-    <td><a href="../../hell/mephisto/images/wp-nw-primary.jpg"><img src="../../hell/mephisto/images/wp-nw-primary.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits NW Primary"/></a></td>
-    <td><a href="../../hell/mephisto/images/wp-nw-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-nw-edge-cases.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits NW Edge Cases"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-nw-primary.jpg"><img src="../../hell/mephisto/images/wp-nw-primary.jpg" width="100%" alt="Nightmare Durance 2 WP Exits NW Primary"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-nw-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-nw-edge-cases.jpg" width="100%" alt="Nightmare Durance 2 WP Exits NW Edge Cases"/></a></td>
   </tr>
   <tr>
-    <td>🟢 **1ST:** Left **SW** (44%) · 🔵 **2ND:** Fwd **NW** → **SW** (45%)</td>
-    <td>🔵 **2ND:** Fwd **NW** → **SW** (41%) · 🟡 **3RD:** Straight **NW** (25%) · 🟠 **4TH:** Right **NE** → Wrap (16%) · 🔴 **5TH:** Interior (2%)</td>
+    <td>🟢 **1ST:** Tight Hook **1 NW → 1 SW** (`5.8%`) + Left **SW** perimeter (`42%`) · 🔵 **2ND:** Fwd **NW** → **SW** (`46%`)</td>
+    <td>🔵 **2ND:** Fwd **NW** → **SW** (`40%`) · 🟡 **3RD:** Straight **NW** (`26%`) · 🟠 **4TH:** Right **NE** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`)</td>
   </tr>
 </table>
 ### <a id="wp-exits-ne"></a>3. WP Exits NE ↗ — Lvl 3: `/ NW Wall` | Wrong Door (Lvl 1): `\ NE Wall`
 <table>
   <tr>
-    <th width="50%">PRIMARY — Left Open (~63%)</th>
-    <th width="50%">EDGE CASES — Left Void (~37%)</th>
+    <th width="50%">PRIMARY — True 1:1 Scale · Left Open (~63%)</th>
+    <th width="50%">EDGE CASES — True 1:1 Scale · Left Void (~37%)</th>
   </tr>
   <tr>
-    <td><a href="../../hell/mephisto/images/wp-ne-primary.jpg"><img src="../../hell/mephisto/images/wp-ne-primary.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits NE Primary"/></a></td>
-    <td><a href="../../hell/mephisto/images/wp-ne-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-ne-edge-cases.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits NE Edge Cases"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-ne-primary.jpg"><img src="../../hell/mephisto/images/wp-ne-primary.jpg" width="100%" alt="Nightmare Durance 2 WP Exits NE Primary"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-ne-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-ne-edge-cases.jpg" width="100%" alt="Nightmare Durance 2 WP Exits NE Edge Cases"/></a></td>
   </tr>
   <tr>
-    <td>🟢 **1ST:** Left **NW** (44%) · 🔵 **2ND:** Fwd **NE** → **NW** (45%)</td>
-    <td>🔵 **2ND:** Fwd **NE** → **NW** (41%) · 🟡 **3RD:** Straight **NE** (25%) · 🟠 **4TH:** Right **SE** → Back **SW** Wrap (16%) · 🔴 **5TH:** Interior (2%)</td>
+    <td>🟢 **1ST:** Tight Hook **1 NE → 1 NW** (`5.8%`) + Left **NW** perimeter (`42%`) · 🔵 **2ND:** Fwd **NE** → **NW** (`46%`)</td>
+    <td>🔵 **2ND:** Fwd **NE** → **NW** (`40%`) · 🟡 **3RD:** Straight **NE** (`26%`) · 🟠 **4TH:** Right **SE** → Back **SW** Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`)</td>
   </tr>
 </table>
 ### <a id="wp-exits-se"></a>4. WP Exits SE ↘ — Lvl 3: `\ NE Wall` | Wrong Door (Lvl 1): `/ NW Wall`
 <table>
   <tr>
-    <th width="50%">PRIMARY — Left Open (~63%)</th>
-    <th width="50%">EDGE CASES — Left Void (~37%)</th>
+    <th width="50%">PRIMARY — True 1:1 Scale · Left Open (~63%)</th>
+    <th width="50%">EDGE CASES — True 1:1 Scale · Left Void (~37%)</th>
   </tr>
   <tr>
-    <td><a href="../../hell/mephisto/images/wp-se-primary.jpg"><img src="../../hell/mephisto/images/wp-se-primary.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits SE Primary"/></a></td>
-    <td><a href="../../hell/mephisto/images/wp-se-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-se-edge-cases.jpg" width="100%" alt="Nightmare Durance of Hate Level 2 → Level 3 (Mephisto — 48 Rooms) WP Exits SE Edge Cases"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-se-primary.jpg"><img src="../../hell/mephisto/images/wp-se-primary.jpg" width="100%" alt="Nightmare Durance 2 WP Exits SE Primary"/></a></td>
+    <td><a href="../../hell/mephisto/images/wp-se-edge-cases.jpg"><img src="../../hell/mephisto/images/wp-se-edge-cases.jpg" width="100%" alt="Nightmare Durance 2 WP Exits SE Edge Cases"/></a></td>
   </tr>
   <tr>
-    <td>🟢 **1ST:** Left **NE** (44%) · 🔵 **2ND:** Fwd **SE** → **NE** (45%)</td>
-    <td>🔵 **2ND:** Fwd **SE** → **NE** (41%) · 🟡 **3RD:** Straight **SE** (25%) · 🟠 **4TH:** Right **SW** → Wrap (16%) · 🔴 **5TH:** Interior (2%)</td>
+    <td>🟢 **1ST:** Tight Hook **1 SE → 1 NE** (`5.8%`) + Left **NE** perimeter (`42%`) · 🔵 **2ND:** Fwd **SE** → **NE** (`46%`)</td>
+    <td>🔵 **2ND:** Fwd **SE** → **NE** (`40%`) · 🟡 **3RD:** Straight **SE** (`26%`) · 🟠 **4TH:** Right **SW** → Wrap (`17%`) · 🔴 **5TH:** Interior (`3%`)</td>
   </tr>
 </table>
 
 ---
 
 ## DRLG Source Verification (`d2decomped`)
-
-- **`FUN_00673b30` / `FUN_00672f60` (`maze.cpp`, Level `101`, Type `22`):** Starts with a 2×2 center ring, grows to **48 rooms** in Nightmare and Hell (`12` in Normal), inserts every new room at index `0` of `list` (newest-first), and merges adjacent edges (`500/1000`).
+- **`FUN_00673b30` / `FUN_00672f60` (`maze.cpp`, Level `101`, Type `22`):** Starts with a 2×2 center ring, grows to **48 rooms** (`~9.5×9.5` rooms, `12×12` tiles each), inserts every new room at index `0` of `list` (newest-first), and merges adjacent edges (`500/1000`).
 - **Strict 90° Lock (`kAct3Specials[4..6]`):** Places **Lvl 1 Entrance** at `turn`, **WP** at `turn+1`, and **Lvl 3** at `turn+2` → **Lvl 3 is always +90° LEFT (CW)** and **Lvl 1 Wrong Door is always −90° RIGHT (CCW)** (`80%` right side).
-- **V3 Visual Audit:** All 8 realistic in-game automap images verified for exact WP exit consistency across every Primary | Edge-Cases pair.
+- **Why the Tight L-Hook (`1 Fwd → 1 Left`) Is #1:** Because both WP and Lvl 3 scan `list` from index `0` for their first matching 1-link leaf, any newest anchor room that sprouts two perpendicular leaves immediately captures both rooms flush against each other (`5.8%` when Left is open; `11.3%` in the `2×2` corner cluster).
 
 ---
 [← Back to Nightmare Hub](../README.md) · [Master Index](../../README.md)

@@ -1,6 +1,6 @@
 # Nightmare Difficulty — Waypoint Finder Hub
 
-**Nightmare Durance of Hate Level 2 jumps 4× to 48 rooms** (identical DRLG room scale to Hell). All other 12 areas keep the same room counts as Normal.
+**Nightmare Durance of Hate Level 2 jumps 4× to 48 rooms** (identical DRLG room scale to Hell — shares our True 1:1 Scale 48-room + 5,000-seed heatmap maps).
 
 | Act | Area / Objective | Quick Rule (`d2decomped`) | Guide Link |
 | :---: | :--- | :--- | :--- |
@@ -11,7 +11,7 @@
 | **Act 2** | **Canyon of the Magi → Boss Tomb (Tal Rasha)** | Static Canyon Arc → Tomb +90° LEFT (CW) | [`tal-rasha/README.md`](./tal-rasha/README.md) |
 | **Act 3** | **Flayer Jungle (The Gidbinn)** | River Spine → 2-Pole Tree Gaps (3 Clearings) | [`gidbinn/README.md`](./gidbinn/README.md) |
 | **Act 3** | **Kurast Bazaar → Ruined Temple (Lam Esen's Tome)** | Ruined Temple ALWAYS Faces SW ↙ | [`lam-esens-tome/README.md`](./lam-esens-tome/README.md) |
-| **Act 3** | **Durance of Hate Lvl 2 → Lvl 3 (Mephisto)** | WP → Lvl 3: +90° LEFT (CW) · Wrong Door Right | [`mephisto/README.md`](./mephisto/README.md) |
+| **Act 3** | **Durance of Hate Lvl 2 → Lvl 3 (Mephisto)** | WP → Lvl 3: +90° LEFT (CW) · 1:1 Scale + 5K Heatmap | [`mephisto/README.md`](./mephisto/README.md) |
 | **Act 4** | **River of Flame (Hellforge)** | NE Bridge → SW Spine (47% SE / 46% NW Flank) | [`hellforge/README.md`](./hellforge/README.md) |
 | **Act 5** | **Frigid Highlands (Barbarian Soldiers)** | Tall NE or Wide NW Strip · 3 Siege-Wall Pens | [`barb-soldiers/README.md`](./barb-soldiers/README.md) |
 | **Act 5** | **Crystalline Passage → Frozen River (Anya)** | WP → Frozen River: −90° RIGHT (CCW) | [`anya/README.md`](./anya/README.md) |
