@@ -50,23 +50,39 @@ Build the most accurate, source-code-verified visual pathing repository ever pub
 
 ---
 
-## 5. Complete 3,000–5,000-Seed Empirical Matrix (All 13 Objectives — Act 1 → Act 5 Order)
-- **Difficulty Scaling:** Among all 13 target objectives, **only Durance of Hate Level 2 (`mephisto`) scales room count by difficulty**: **Normal = 12 rooms**, **Nightmare = 48 rooms**, **Hell = 48 rooms**. All other 12 objectives share identical room counts/generators across Normal, Nightmare, and Hell.
+## 5. Complete 3,000–5,000-Seed Empirical Matrix (All 14 Objectives — Act 1 → Act 5 Order)
+- **Difficulty Scaling Truth (`LvlMaze.txt`):** Among all 14 objectives, **TWO** scale room count by difficulty:
+  1. **The Countess (`Tower Cellars 1–4`, Levels `21–24`):** Normal = `6 / 6 / 6 / 6` rooms; Nightmare = `12 / 12 / 12 / 12` rooms; **Hell tapers down `24 → 20 → 16 → 12` rooms** (`8×8` each, NO center ring).
+  2. **Mephisto (`Durance 2`, Level `101`):** Normal = `12` rooms; Nightmare = `48` rooms; Hell = `48` rooms (`12×12` each).
+  All other 12 objectives share identical room counts/generators across Normal, Nightmare, and Hell.
 - **Act 1 — Blood Raven (`Cold Plains 3` → `Burial Grounds 17`):** WP clamped on Blood Moor exit; road hub forks to Stony Field (edge center) and Burial Grounds (corner-side, never same edge as Stony Field).
-- **Act 1 — The Smith (`Barracks 28`, Type `7`, `FUN_00673120`):** `10` rooms, 3 Outer Cloister files (`0=NW`, `1=NE`, `2=SE`). `seed & 1` swaps Smith & Jail 50/50 between `turn` (Straight) & `turn+1` (Left): `51%` Fwd/Fwd-Left, `24%` Left Wing, `25%` Fwd-Right detour.
-- **Act 1 — Andariel (`Catacombs 2`, Lvl `35`, Type `10`, `FUN_006727a0`):** `14` rooms (`Catacombs 3` = `16`). Places `Lvl 3` (`turn`) FIRST, `WP` (`turn+1`) SECOND → **−90° RIGHT (CCW)**. Right Open (`67%`) → `70%` Green, `24%` Blue (`94%` Right). Right Void (`33%`) → `32%` Blue, `26%` Yellow, `25%` Green, `17%` Orange, `0.5%` Red. `Catacombs 3 → 4` rolls fresh random `turn` (no lock).
-- **Act 2 — Summoner (`Arcane Sanctuary 74`, Type `19`, `FUN_006719f0` / `FUN_00672e50`):** `61` rooms, pure 25% × 4 RNG. Speedrun arm order: `Flat → Escher → Stairs → Portals`.
-- **Act 2 — Tal Rasha (`Canyon 46` + `Boss Tomb 66–72`, Type `17`, `FUN_00672be0`):** Static Canyon arc (`kCanyonRows`: Circle → Crescent → Square → Star → Chevron → Triangle → Cross). Boss Tomb (`×3` = 36 rooms) derives `turn` directly from 3-arm entrance (`0x1bc..0x1bf`) → **+90° LEFT (CW)**: `65%` Green, `16%` Blue (`81%` Left), `9%` Orange Wrap, `7%` Yellow Straight/Right, `2.9%` Red Interior.
-- **Act 3 — Gidbinn (`Flayer Jungle 78`, `64×192`, `lay_jungle()`):** 2×6 river spine; 3 off-river branch clearings behind 2-pole tree-line gaps (`kFiles[6]`); top row (`0x23e`) always Lower Kurast.
-- **Act 3 — Lam Esen's Tome (`Kurast Bazaar 80` → `Ruined Temple 94`):** Sewers fixed at top corners; **Ruined Temple (`0x276 file 0`) ALWAYS faces SW ↙**, Disused Fane (`file 1`) ALWAYS faces SE ↘. Temple `94` is a static 3-wing preset.
-- **Act 3 — Mephisto (`Durance 2`, Lvl `101`, Type `22`, `FUN_00672f60`):** `12/48/48` rooms (`12×12` tiles each, `~9.5×9.5` room footprint in NM/Hell). Places `Lvl 1` (`turn`), `WP` (`turn+1`), `Lvl 3` (`turn+2`) → **+90° LEFT (CW)**.
-  - Normal (12 rooms): Left Open (`56%`) → `73%` Green, `24%` Blue (`97%` Left). Left Void (`44%`) → `34%` Blue, `32%` Yellow, `23%` Green, `12%` Orange, `0.3%` Red.
-  - NM/Hell (48 rooms, 5,000-seed exact): **#1 hottest single tile = exact `(F=+1, L=+1)` Tight L-Hook (`5.8%` when open, `11.3%` in `2×2` hook cluster)**. Left Open (`63.2%`) → `42.4%` Green, `45.5%` Blue (`88%` Left). Left Void (`36.8%`) → `40.1%` Blue, `25.5%` Yellow Straight, `17.1%` Orange Wrap, `14.3%` Green, `2.9%` Red Interior. Lvl 1 Wrong Door sits on Right `80%` of the time.
-- **Act 4 — Hellforge (`River of Flame 107`, Type `28`, `FUN_00673320`):** `6` rooms, no ring. Stairs (`852`) at lowest SW, Bridge/WP (`855/856`) at topmost NE, Forge rolls 1 bit between `853` (`ForgeW`, SE flank `47%`) and `854` (`ForgeE`, NW flank `46%`), plus `7%` center spine.
-- **Act 5 — Barb Soldiers (`Frigid Highlands 111`, `lay_barricade()`):** 1-bit strip (`64×160` Tall NE or `160×64` Wide NW); `highlands_doors()` turns 3 siege-wall cells into prisoner pens across 3–4 transverse walls.
-- **Act 5 — Anya (`Crystalline Passage`, Lvl `113`, Type `33`, `FUN_00673530`):** `10` rooms. Entrance (`turn`), Glacial Trail (`turn+1`), **Frozen River (`turn+2`)**, WP (`turn+3`) → **−90° RIGHT (CCW)**. Right Open (`72%`) → `85%` Green, `14%` Blue (`98%` Right). Right Void (`28%`) → `34%` Green, `31%` Blue, `20%` Yellow, `15%` Orange. Frozen River (`114`) = 2 static presets (`0x40e`/`0x40f`).
-- **Act 5 — Ancients (`Ancients' Way`, Lvl `118`, Type `33`, `FUN_00673530`):** `15` rooms. **WP (`turn+3`) → Arreat Summit (`turn+1`) = +180° STRAIGHT**. Overall: `53%` Green Straight, `25%` Blue Fwd-Right, `20%` Yellow Fwd-Left, `1.1%` Orange Wrap, `0.3%` Red Interior. Icy Cellar (`turn+2`) is Wrong Door on Right.
-- **Act 5 — Baal (`WSK 2`, Lvl `129`, Type `34`, `FUN_006730b0`):** `9` rooms (`WSK 3` = `9`). Places `WSK 3` (`turn`) FIRST, `WP` (`turn+1`) SECOND → **−90° RIGHT (CCW)**. Right Open (`71%`) → `79%` Green, `19%` Blue (`98%` Right). Right Void (`29%`) → `34%` Green, `27%` Blue, `26%` Yellow, `13%` Orange, `0%` Red. `WSK 3 → Throne` has no lock.
+- **Act 1 — The Countess (`Black Marsh 6` → `Tower Cellars 1–4` `21–24` → `Level 5` `25`, Type `4`, `NO ring`):**
+  - Black Marsh WP & Forgotten Tower (`def 163`) place via `anywhere()` → expanding clockwise spiral from WP.
+  - **All 4 Maze Floors (Levels 1–4):** `kSpecials[5]` (Entrance at `turn`) → `kSpecials[9]` (Next Floor Down at `turn+1`) → **ALWAYS +90° LEFT (CW)**.
+    - Normal (`6` rooms): Left Open (`69%`) → **`99.3%` Left** (`87%` Green, `12%` Blue; **`35.6%` exact `1-1` Tight L-Hook**!).
+    - NM / Hell Lvl 4 (`12` rooms): Left Open (`64%`) → **`96.2%` Left** (`71%` Green, `25%` Blue; **`20.1%` exact `1-1` Tight L-Hook**).
+    - Hell Lvl 1 (`24` rooms) / Lvl 2 (`20`) / Lvl 3 (`16`): Left Open (`63–65%`) → **`92–94%` Left** (`9.9% → 14.5%` Tight L-Hook). Left Void (`35–37%`) → `36–40%` Blue, `27–32%` Yellow Straight, `12–14%` Orange Wrap.
+  - **Tower Cellar Level 5 (`25`):** Static `DrlgType 2` preset with 2 symmetrical layouts (NW or NE main chamber).
+- **Act 1 — The Smith (`Barracks 28`, Type `7`, `FUN_00673120`):** `10` rooms, 3 Outer Cloister files (`0=NW`, `1=NE`, `2=SE`). `seed & 1` swaps Smith & Jail 50/50 between `turn` (Straight) & `turn+1` (Left).
+- **Act 1 — Andariel (`Catacombs 2 → 3 → 4`, Levels `35–37`, Type `10`, `FUN_006727a0`):**
+  - **Stage 1 (Lvl 2, `14` rooms):** Places `Lvl 3` (`turn`) FIRST, `WP` (`turn+1`) SECOND → **−90° RIGHT (CCW)** (`94%` Right when open).
+  - **Stage 2 (Lvl 3, `16` rooms):** 2-arm center room (`0x120` NW/SE or `0x121` NE/SW, `special = true`) + fresh random `turn`. 4,000-seed sweep proves **`45.3%` along the 2-arm axis** vs `35.5%` perpendicular (avg `4.10` rooms).
+  - **Stage 3 (Lvl 4, `37`):** Static 3-chamber preset straight NE to Andariel.
+- **Act 2 — Summoner (`Arcane Sanctuary 74`, Type `19`):** `61` rooms, pure 25% × 4 RNG (`Flat → Escher → Stairs → Portals`).
+- **Act 2 — Tal Rasha (`Canyon 46` + `Boss Tomb 66–72`, Type `17`):** Static Canyon arc (`Circle..Cross`); Boss Tomb (`36` rooms) deterministic **+90° LEFT (CW)** (`81%` Left).
+- **Act 3 — Gidbinn (`Flayer Jungle 78`, `64×192`):** 2×6 river spine; 3 off-river branch clearings behind 2-pole tree-line gaps.
+- **Act 3 — Lam Esen's Tome (`Kurast Bazaar 80` → `Ruined Temple 94`):** **Ruined Temple (`0x276 file 0`) ALWAYS faces SW ↙**; Temple `94` static 3-wing preset.
+- **Act 3 — Mephisto (`Durance 2 → 3`, Levels `101–102`, Type `22`, `FUN_00672f60`):**
+  - **Stage 1 (Lvl 2, `12/48/48` rooms):** **+90° LEFT (CW)**; Lvl 1 Wrong Door **−90° RIGHT** (`80%` Right). Hell/NM: **#1 single tile = exact `(F=+1, L=+1)` Tight L-Hook (`5.8%` open, `11.3%` `2×2` cluster)**. Left Open (`63%`) → `88%` Left; Left Void (`37%`) → `40%` Blue, `26%` Yellow, `17%` Orange, `3%` Red.
+  - **Stage 2 (Lvl 3, `102`):** Static preset; PD2 Mephisto floats over blood moat and Council spawns closer.
+- **Act 4 — Hellforge (`River of Flame 107`, Type `28`):** `6` rooms; NE Bridge → SW Spine: `47%` SE Flank (`853`), `46%` NW Flank (`854`), `7%` Center Spine.
+- **Act 5 — Barb Soldiers (`Frigid Highlands 111`):** 1-bit strip (`64×160` Tall NE or `160×64` Wide NW); 3 pens across 3–4 siege walls.
+- **Act 5 — Anya (`Crystalline Passage 113` → `Frozen River 114`, Type `33`):** `10` rooms, **−90° RIGHT (CCW)** (`98%` Right when open); Frozen River = 2 static `64×64` presets (`0x40e` / `0x40f`).
+- **Act 5 — Ancients (`Ancients' Way 118` → `Arreat Summit 120`, Type `33`):** `15` rooms, **+180° STRAIGHT** (`53%` Straight; Icy Cellar Wrong Door Right).
+- **Act 5 — Baal (`WSK 2 → 3 → Throne`, Levels `129–131`, Type `34`, `FUN_006730b0`):**
+  - **Stage 1 (WSK 2, `9` rooms):** Places `WSK 3` (`turn`) FIRST, `WP` (`turn+1`) SECOND → **−90° RIGHT (CCW)** (`98%` Right when open).
+  - **Stage 2 (WSK 3, `9` rooms):** 3-arm center entrance (`kWorldstoneEntrance`, `special = true`) with solid back wall + fresh random `turn`. 4,000-seed sweep proves **`33.0%` Forward Cone (away from back wall)** vs `23.6%` Right, `21.6%` Left, `21.9%` Behind (avg `3.01` rooms)!
+  - **Stage 3 (Throne of Destruction, `131`):** Static straight NE corridor to Baal's 5 minion waves.
 ---
 
 ## 6. Visual & Markdown Standards
@@ -85,5 +101,5 @@ Build the most accurate, source-code-verified visual pathing repository ever pub
 6. **Map 2 (`NE` WP upper-left, Left/NW Void → Lvl 3 bottom-left):** Left-Void → **`4TH Orange` Right SE → Back SW Wrap**; Lvl 3 confirmed on `/` NW wall.
 7. **V3 Visual Audit Fix:** Caught and fixed mismatched WP exit orientations on `wp-ne-edge-cases.jpg` (was exiting SE, fixed to NE) and `wp-se-edge-cases.jpg` (was exiting SW, fixed to SE), plus cleaned stray green loop and interior pink ticks on `wp-nw-primary.jpg`.
 
-8. **NW WP → Tight L-Hook (`1 NW → 1 SW`, Flush Against WP Wall):** Confirmed by 5,000-seed `maze.cpp` sweep as the **#1 hottest single tile** on the entire 48-room Hell grid (`5.8%` when Left is open; `11.3%` in the `2×2` corner cluster).
-9. **V5 True 1:1 Scale Upgrade:** Replaced all 8 stylized AI-art Hell/Nightmare Mephisto maps with deterministic **True 1:1 Scale (`48` `12×12` rooms) + 5,000-Seed Spatial Heatmap + Auto-Centered 1:1 Closeup Inset** maps (`100%` mathematically locked to `maze.cpp`).
+8. **NW WP → Tight L-Hook (`1 NW → 1 SW`):** Confirmed as #1 hottest tile on 48-room Hell Durance 2 (`5.8%` open; `11.3%` `2×2`).
+9. **V6 Multi-Level & Countess Expansion:** Added full 5-floor **The Countess** (`Black Marsh → Tower Cellars 1–4 [6 / 12 / 24→20→16→12 rooms] → Level 5`), **Catacombs Lvl 3 → 4** (`45.3%` along 2-arm axis) + **Lvl 4**, **WSK Lvl 3 → Throne** (`33.0%` Forward Cone away from 3-arm back wall) + **Throne**, **Durance Lvl 3 (PD2 notes)**, and **Frozen River (`0x40e`/`0x40f`)**.

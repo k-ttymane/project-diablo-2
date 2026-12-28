@@ -103,6 +103,44 @@ Source-code-verified guide (`maze.cpp`, Level `129`, **9 rooms** across all diff
 
 ---
 
+## Stage 2: Worldstone Keep Level 3 → Throne of Destruction (`9 Rooms` — 33% Forward Cone!)
+
+Online guides claim WSK Level 3 (`Level 130`, `9` rooms) is pure RNG because `FUN_006730b0` rolls a fresh `turn`. **Our 4,000-seed `maze.cpp` simulation disproves that:** `FUN_006718c0` locks the entrance (`first`) as a **3-arm special room** with a solid back wall on the 4th side, forcing the 9-room maze to grow **forward away from that solid back wall**:
+- 🟢 **1ST Green — Forward Cone (away from solid back wall):** **`33.0%`** *(50% more likely than any other direction!)*
+- 🔵 **2ND Blue — Right Arm Wing:** **`23.6%`**
+- 🟡 **3RD Yellow — Left Arm Wing:** **`21.6%`**
+- 🟠 **4TH Orange — Wrap Behind Back Wall:** **`21.9%`** *(Avg distance: only **`3.01` rooms**!)*
+
+<table>
+  <tr>
+    <th width="50%">WSK 3 — Back Wall NE → Push Forward SW ↙ (33%)</th>
+    <th width="50%">WSK 3 — Back Wall SE → Push Forward NW ↖ (33%)</th>
+  </tr>
+  <tr>
+    <td><a href="../../assets/baal-sub/wsk-lvl3-face-sw.jpg"><img src="../../assets/baal-sub/wsk-lvl3-face-sw.jpg" width="100%" alt="WSK 3 Facing SW"/></a></td>
+    <td><a href="../../assets/baal-sub/wsk-lvl3-face-nw.jpg"><img src="../../assets/baal-sub/wsk-lvl3-face-nw.jpg" width="100%" alt="WSK 3 Facing NW"/></a></td>
+  </tr>
+  <tr>
+    <th width="50%">WSK 3 — Back Wall SW → Push Forward NE ↗ (33%)</th>
+    <th width="50%">WSK 3 — Back Wall NW → Push Forward SE ↘ (33%)</th>
+  </tr>
+  <tr>
+    <td><a href="../../assets/baal-sub/wsk-lvl3-face-ne.jpg"><img src="../../assets/baal-sub/wsk-lvl3-face-ne.jpg" width="100%" alt="WSK 3 Facing NE"/></a></td>
+    <td><a href="../../assets/baal-sub/wsk-lvl3-face-se.jpg"><img src="../../assets/baal-sub/wsk-lvl3-face-se.jpg" width="100%" alt="WSK 3 Facing SE"/></a></td>
+  </tr>
+</table>
+
+---
+
+## Stage 3: Throne of Destruction (`Level 131` — Baal Static Preset)
+
+<table>
+  <tr><th align="center">100% Static Preset — Straight NE Corridor to Baal's 5 Minion Waves & Worldstone Chamber</th></tr>
+  <tr><td align="center"><a href="../../assets/baal-sub/throne-of-destruction.jpg"><img src="../../assets/baal-sub/throne-of-destruction.jpg" width="75%" alt="Throne of Destruction"/></a></td></tr>
+</table>
+
+---
+
 ## DRLG Source Verification (`d2decomped`)
 
 - **`FUN_006730b0` (`maze.cpp`, Level `129`, Type `34`, 9 rooms across all difficulties):** Builds a 3-arm center entrance (`kWorldstoneEntrance`), grows to 9 rooms, rolls a fresh `turn`, then places **WSK 3 (`kAct5Specials[0]`) FIRST at `turn`** and **WP (`kAct5Specials[1]`) SECOND at `turn+1`** → **WP → WSK 3 is strictly −90° RIGHT (CCW)**!

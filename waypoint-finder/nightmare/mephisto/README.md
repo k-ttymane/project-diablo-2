@@ -106,10 +106,19 @@ Source-code-verified & live-tested **True 1:1 Scale** tactical guide built direc
 
 ---
 
+## Stage 2: Durance of Hate Level 3 (`Level 102` — Mephisto Static Preset & PD2 Notes)
+
+<table>
+  <tr><th align="center">Static Boss Chamber — Blood Moat, Council Members (Bremm/Maffer/Wyand) & Mephisto</th></tr>
+  <tr><td align="center"><a href="../../assets/mephisto-extra/durance-lvl3-mephisto.jpg"><img src="../../assets/mephisto-extra/durance-lvl3-mephisto.jpg" width="75%" alt="Durance of Hate Level 3 Mephisto"/></a></td></tr>
+  <tr><td align="center"><b>Project Diablo 2 Note:</b> Mephisto can float across the blood moat (classic moat trick disabled) and Council Members spawn closer to Mephisto with 2 extra members.</td></tr>
+</table>
+
+---
+
 ## DRLG Source Verification (`d2decomped`)
 - **`FUN_00673b30` / `FUN_00672f60` (`maze.cpp`, Level `101`, Type `22`):** Starts with a 2×2 center ring, grows to **48 rooms** (`~9.5×9.5` rooms, `12×12` tiles each), inserts every new room at index `0` of `list` (newest-first), and merges adjacent edges (`500/1000`).
 - **Strict 90° Lock (`kAct3Specials[4..6]`):** Places **Lvl 1 Entrance** at `turn`, **WP** at `turn+1`, and **Lvl 3** at `turn+2` → **Lvl 3 is always +90° LEFT (CW)** and **Lvl 1 Wrong Door is always −90° RIGHT (CCW)** (`80%` right side).
-- **Why the Tight L-Hook (`1 Fwd → 1 Left`) Is #1:** Because both WP and Lvl 3 scan `list` from index `0` for their first matching 1-link leaf, any newest anchor room that sprouts two perpendicular leaves immediately captures both rooms flush against each other (`5.8%` when Left is open; `11.3%` in the `2×2` corner cluster).
 
 ---
 [← Back to Nightmare Hub](../README.md) · [Master Index](../../README.md)

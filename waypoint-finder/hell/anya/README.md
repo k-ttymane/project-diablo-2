@@ -103,6 +103,15 @@ Source-code-verified guide (`maze.cpp`, Level `113`, **10 rooms** + 1-room stati
 
 ---
 
+## Stage 2: Frozen River (`Level 114` — Both 1-Room Static Presets `0x40e` / `0x40f`)
+
+<table>
+  <tr><th align="center">Frozen River (64×64 Single Room) — Follow Outer River Bank to Frozen Anya & Frozenstein</th></tr>
+  <tr><td align="center"><a href="../../assets/anya-extra/frozen-river-anya.jpg"><img src="../../assets/anya-extra/frozen-river-anya.jpg" width="75%" alt="Frozen River Anya Static Presets"/></a></td></tr>
+</table>
+
+---
+
 ## DRLG Source Verification (`d2decomped`)
 
 - **`FUN_00673530` (`maze.cpp`, Level `113`, Type `33`, 10 rooms):** Places Entrance (`turn`), Glacial Trail (`turn+1`), **Frozen River (`turn+2`)**, and **WP (`turn+3`)**.

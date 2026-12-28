@@ -103,6 +103,36 @@ Source-code-verified guide (`maze.cpp`, Level `35`, **14 rooms** across all diff
 
 ---
 
+## Stage 2: Catacombs Level 3 → Level 4 (`16 Rooms` — Both 2-Arm Entrance Orientations)
+
+`FUN_006727a0` rolls a fresh random `turn` on Catacombs Level 3 (`Level 36`, `16` rooms) — there is **no tile-rotation lock** from Level 2 stairs. However, our **4,000-seed `maze.cpp` simulation** proves that because Level 3 starts with a **2-arm center room** (`0x120` = NW/SE arms or `0x121` = NE/SW arms, `special = true`), growth is biased **`45.3%` along the 2-arm axis** vs **`35.5%` perpendicular** (`19.1%` diagonal; average distance **`4.1` rooms**).
+
+<table>
+  <tr>
+    <th width="50%">LEVEL 3 — Entrance Arms Run NW / SE (Horizontal)</th>
+    <th width="50%">LEVEL 3 — Entrance Arms Run NE / SW (Vertical)</th>
+  </tr>
+  <tr>
+    <td><a href="../../assets/andariel-sub/catacombs-lvl3-nwse.jpg"><img src="../../assets/andariel-sub/catacombs-lvl3-nwse.jpg" width="100%" alt="Catacombs Level 3 NW SE Arms"/></a></td>
+    <td><a href="../../assets/andariel-sub/catacombs-lvl3-nesw.jpg"><img src="../../assets/andariel-sub/catacombs-lvl3-nesw.jpg" width="100%" alt="Catacombs Level 3 NE SW Arms"/></a></td>
+  </tr>
+  <tr>
+    <td>🟢 <b>1ST:</b> Push NW Arm (23%) · 🔵 <b>2ND:</b> Push SE Arm (23%) → 🟡/🟠 Sweep NE/SW Perp Wings (36%)</td>
+    <td>🟢 <b>1ST:</b> Push NE Arm (23%) · 🔵 <b>2ND:</b> Push SW Arm (23%) → 🟡/🟠 Sweep NW/SE Perp Wings (36%)</td>
+  </tr>
+</table>
+
+---
+
+## Stage 3: Catacombs Level 4 (`Level 37` — Andariel Static Preset)
+
+<table>
+  <tr><th align="center">100% Static 3-Chamber Push — Straight NE Through Double Doors to Andariel</th></tr>
+  <tr><td align="center"><a href="../../assets/andariel-sub/catacombs-lvl4-andariel.jpg"><img src="../../assets/andariel-sub/catacombs-lvl4-andariel.jpg" width="75%" alt="Catacombs Level 4 Andariel"/></a></td></tr>
+</table>
+
+---
+
 ## DRLG Source Verification (`d2decomped`)
 
 - **`FUN_006727a0` (`maze.cpp`, Level `35`, Type `10`, 14 rooms across all difficulties):** Unlike Durance 2, Catacombs 2 places **Level 3 (`kSpecials[15]`) FIRST at `turn`** and **Waypoint (`kSpecials[16]`) SECOND at `turn+1`** — flipping the lock to **−90° RIGHT (Counter-Clockwise)** from the WP!

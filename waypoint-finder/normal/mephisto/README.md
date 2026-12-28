@@ -103,6 +103,16 @@ Source-code-verified Normal difficulty guide (`maze.cpp`, Level `101`, **12 room
 
 ---
 
+## Stage 2: Durance of Hate Level 3 (`Level 102` — Mephisto Static Preset & PD2 Notes)
+
+<table>
+  <tr><th align="center">Static Boss Chamber — Blood Moat, Council Members (Bremm/Maffer/Wyand) & Mephisto</th></tr>
+  <tr><td align="center"><a href="../../assets/mephisto-extra/durance-lvl3-mephisto.jpg"><img src="../../assets/mephisto-extra/durance-lvl3-mephisto.jpg" width="75%" alt="Durance of Hate Level 3 Mephisto"/></a></td></tr>
+  <tr><td align="center"><b>Project Diablo 2 Note:</b> Mephisto can float across the blood moat (classic moat trick disabled) and Council Members spawn closer to Mephisto with 2 extra members.</td></tr>
+</table>
+
+---
+
 ## DRLG Source Verification (`d2decomped`)
 
 - **`FUN_00673b30` / `FUN_00672f60` (`maze.cpp`, Level `101`, Normal):** Normal Durance 2 is only **12 rooms** (1/4 the size of Nightmare/Hell). When Left is open, **97.1%** of seeds put Level 3 immediately on the Left (**73% Green + 24% Blue**).
