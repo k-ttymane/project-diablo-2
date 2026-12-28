@@ -20,11 +20,11 @@ You are collaborating on **`waypoint-finder`**, an exhaustive, source-code-verif
   - `-1` (`+3 mod 4`) = **−90° Counter-Clockwise (Character's Right / Weapon Side)**.
   - `+2` = **+180° Straight**.
 - **Newest-First List Scan (`FUN_0066b970` + `FUN_006724e0`):** Newly grown rooms insert at index `0` of `list`. Older rooms merge into multi-way junctions (`FUN_00670c70`). Specials scan from index `0` for the first matching 1-link dead-end (or attach to the first open edge from index `0`). This explains both "right there" shared-branch spawns and why a **Void-Blocked Preferred Side** flips the probability distribution into Edge-Case paths.
-- **Difficulty Room Counts (`LvlMaze`):** Only **Durance of Hate Level 2 (`Level 101`)** scales room count by difficulty (**Normal = 12, Nightmare = 48, Hell = 48**). All other target mazes (`Catacombs 2 = 14`, `WSK 2 = 9`, `Crystalline Passage = 10`, `Ancients' Way = 15`, `Tal Rasha Boss Tomb = 36`, `Barracks = 10`, `River of Flame = 6`, `Arcane Sanctuary = 61`) use the same room count across Normal, Nightmare, and Hell.
+- **Difficulty Room Counts (`LvlMaze`):** Only **Durance of Hate Level 2 (`Level 101`)** scales room count by difficulty (**Normal = 12, Nightmare = 48, Hell = 48**). All other target mazes (`Barracks = 10`, `Catacombs 2 = 14`, `Arcane Sanctuary = 61`, `Tal Rasha Boss Tomb = 36`, `River of Flame = 6`, `Crystalline Passage = 10`, `Ancients' Way = 15`, `WSK 2 = 9`) use the same room count across Normal, Nightmare, and Hell.
 
 ## 3. Repository Structure
 ```text
-./waypoint-finder/{normal,nightmare,hell}/{the-smith,barb-soldiers,blood-raven,mephisto,anya,hellforge,baal,tal-rasha,ancients,lam-esens-tome,summoner,gidbinn,andariel}/
+./waypoint-finder/{normal,nightmare,hell}/{blood-raven,the-smith,andariel,summoner,tal-rasha,gidbinn,lam-esens-tome,mephisto,hellforge,barb-soldiers,anya,ancients,baal}/
 ├── README.md
 └── images/*.jpg
 ```
